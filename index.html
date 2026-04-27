@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISM Tool Documentation</title>
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --container-bg: #141414;
+            --accent-color: #00aaff;
+            --text-color: #e0e0e0;
+            --button-bg: #222222;
+            --button-hover: #333333;
+        }
+
+        a {
+            color: var(--accent-color);
+        }
+
+        body {
+            background-color: #000;
+            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .overview-box {
+            background-color: var(--container-bg);
+            padding: 20px 30px 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color);
+            margin-bottom: 40px;
+        }
+
+        .overview-box h2 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 2.6rem;
+        }
+
+        .overview-box img {
+            max-width: 65%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .nav-button {
+            background-color: var(--button-bg);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #333;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-button:hover {
+            background-color: var(--button-hover);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .content-section {
+            display: none;
+            background-color: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #222;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+
+        code {
+            background: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ff79c6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ISM Tool Documentation</h1>
+        <p style="color: #888;">Advanced Instanced Static Mesh Management for Unreal Engine</p>
+    </header>
+
+
+    <div style="margin-bottom: 30px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <p style="margin: 0 0 10px;"><strong>ISM Tool LTS 1.0</strong></p>
+            <p style="margin: 0 0 5px; color: #666;">User Manual & Documentation</p>
+            <p style="margin: 0; color: #999;"><strong>Authors:</strong> Nikos Kosmidis, Alexandros Koulas</p>
+        </div>
+
+        <div style="flex: 1; min-width: 10px; text-align: center;">
+            <img src="images/Logo_Remake.png" style="max-width: 40%;">
+        </div>
+    </div>
+
+    <section class="overview-box">
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            
+            <div style="flex: 1; min-width: 300px;">
+
+                <h2>Overview</h2>
+                <p>
+                    The <strong>ISM Tool</strong> is an optimization tool designed to streamline your level design workflow by converting
+                    Static Mesh Actors into <strong>Instanced Static Mesh (ISM) Components</strong>.
+                    This drastically reduces draw calls while maintaining full control over metadata. Unlike the native foliage
+                    tool or the packed level actor, custom primitive data is effectively preserved & converted to Per Instance Data.
+                </p>
+                <p>
+                    For more information about the Instanced Static Mesh Component in Unreal Engine 5, please refer to Epic Games' documentation: 
+                    <br>
+                    <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine" target="_blank" style="text-decoration: underline;">
+                        Unreal Engine ISM Documentation
+                    </a>
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; text-align: center;">
+                <img src="images/ISM_Tool_Window.jpg" alt="ISM Tool Interface" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">ISM Tool Interface Preview</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="category-grid">
+        <div class="nav-button" onclick="openSection('getting-started')">Getting Started</div>
+        <div class="nav-button" onclick="openSection('core')">Core Functionalities</div>
+        <div class="nav-button" onclick="openSection('debug')">Debug</div>
+        <div class="nav-button" onclick="openSection('drawcall')">Drawcall Analytics</div>
+        <div class="nav-button" onclick="openSection('detail-panel')">ISM Component Detail Panel</div>
+        <div class="nav-button" onclick="openSection('cpd')">Custom Primitive Data Management</div>
+        <div class="nav-button" onclick="openSection('paint')">Paint and Erase</div>
+        <div class="nav-button" onclick="openSection('selection')">Selection Mode</div>
+        <div class="nav-button" onclick="openSection('bake')">Bake Panel</div>
+        <div class="nav-button" onclick="openSection('log')">Output Log</div>
+    </div>
+
+    <div id="getting-started" class="content-section">
+        <h2>Getting Started</h2>
+        <div style="background-color: #222; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p>After installing the plugin, a button to launch the ISM Tool will
+                appear in the editor toolbar of the Unreal Engine Editor.</p>
+        </div>
+
+        <div style="flex: 1; min-width: 300px; text-align: center; ">
+            <img src="images/Getting_Started/ISM_Tool_Launch_Button.jpg" alt="ISM Tool Launch Button">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;"></p>
+        </div>
+
+        <div style="background-color: #222; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p style="margin: 0 0 10px; color: #fff; font-weight: 600;">Troubleshooting: Manual Launch</p>
+            <p style="margin: 0 0 10px; color: #ccc;">If the ISM Tool button does not appear in your toolbar, launch it manually by following these steps:</p>
+            <ul style="padding-left: 20px; margin: 0; color: #ccc;">
+                <li>Navigate to the plugin folder in your Content Browser.</li>
+                <li>Go to the <strong>Editor/Blueprints/Extras</strong> directory.</li>
+                <li>Locate the file named <strong>EUB_ISM_Tool</strong>.</li>
+                <li>Right-click the file and select <strong>Run Editor Utility Blueprint</strong>.</li>
+            </ul>
+        </div>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Getting_Started/ISM_Tool_LaunchButton_Directory.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+    </div>
+
+    <div id="core" class="content-section">
+        <h2>Core Functionalities</h2>
+        <p>The ISM Tool provides 3 primary operations to manage your level optimization work flow:</p>
+    
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Core_Buttons.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p>
+            <strong>1. Convert:</strong> Converts the selected Static Mesh Actors into Instanced Static Mesh (ISM) Components while preserving their transform and custom primitive data.
+            <br>
+            <strong>Automatic Actor Management:</strong> If an ISM Converter actor is not present in the level, thetool will automatically create one and attach the converted instances to it.
+            <br>
+            <strong>Instance Tracking:</strong> The converted meshes will appear in the UI list for easy management.
+        </p>
+        
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Convert_Button.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p> 
+            <strong>2. Select:</strong> Selects all Static Mesh Actors in your scene that share same Static Mesh as the currentlyselected actor.
+            <br>
+            <strong>Workflow Tip:</strong> Use this to quickly group identical meshes before performing a bulk conversion.
+            <br>
+            <strong>Requirement:</strong> This function requires an ISM Converter Actor to be present in the level to perform the search and selection logic
+            <br>
+        </p>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Select_Button.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Select_Button_View.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p> 
+            <strong>3. Restore:</strong> Converts existing ISM instances back into individual Static Mesh Actors in the level.
+            <br>
+            <strong>How to use:</strong> Select the specific ISM instance from the UI list and click Restore. If no instances are
+            selected in the list, Restore button is <strong>disabled</strong>.
+        </p>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Restore_Button.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Restore_Button_Disable.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p>
+            This process restores them as individuals actors, allowing you to edit their properties independently
+        </p>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Core_Functionalities/ISM_Tool_Restore_Button_View.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+    </div>
+
+    <div id="debug" class="content-section">
+        <h2>Debug</h2>
+        <p>
+            The ISM Tool features specialized debug modes to help you visually identify and manage your
+            instances within the viewport.
+        </p>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Debug/ISM_Tool_Debug.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p>
+            <strong>1. Debug all(Checkbox):</strong> Applies a dedicated debug material to every ISM Component managed by
+            the <strong>ISM Converter Actor</strong>.<br>
+            <strong>2. Debug selected(Debug checkbox):</strong> Applies the debug material only to the ISM Components
+            currently selected in the UI list. If no instances are selected in the list, debug checkbox is
+            <strong>disabled</strong>.        
+        </p>
+
+        <div style="flex: 1; min-width: 300px; text-align: center;">
+            <img src="images/Debug/ISM_Tool_Debug_Material_1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <img src="images/Debug/ISM_Tool_Debug_Material_2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+        </div>
+
+        <p>
+            <span style="color: #888888;"></strong>Tool tip:</strong> To ensure the tool fits your specific project needs, you can additionally customize the debug visual:<br>
+            • <strong>Location:</strong> The default debug material is located at Editor/Materials/M_DebugColor.<br>
+            • <strong>Custom Material Support:</strong> You can apply your own material to the ISM Converter Actor.<br>
+            • <strong>Requirement:</strong> For a custom material to work correctly with the tool's color-coding, it must contain a <strong>Vector Parameter</strong> named exactly DebugColor.</span>
+            <br><br>
+            <span style="color: #888888;">Note: Analysis of painting modes and their visual feedback is covered in the <strong>Paint & Erase Unit</strong> section of this manual.</span>
+        </p>
+
+    </div>
+
+    <div id="drawcall" class="content-section">
+        <h2>Drawcall Analytics</h2>
+        
+        <p>
+            Located below the core function buttons, the Drawcall Analytics area provides real-time performance feedback, allowing you to quantify the optimization impact of your workflow.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: center;">
+            <div style="flex: 1; min-width: 300px; text-align: center;">
+                <img src="images/Drawcall_Analytics/ISM_Tool_Drawcalls_Panel.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            </div>
+
+            <div style="flex: 1; min-width: 300px; text-align: center;">
+                <img src="images/Drawcall_Analytics/ISM_Tool_Drawcalls.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            </div>
+        </div>
+
+        <p>
+            <strong>Pro-tip:</strong> Use these metrics to identify “heavy” areas in your level that would benefit most from the
+            conversion process.
+        </p>       
+    </div>
+
+    <div id="detail-panel" class="content-section">
+        <h2>ISM Component Detail Panel</h2>
+        
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    As long as you click an ISM instance the ISM Component Detail Panel will appear with the below sections:
+                    <br>
+                    <strong>• Static Mesh Slot:</strong> Shows the Static Mesh asset applied to the
+                    selected ISM Component. You can swap the asset for another
+                    Static Mesh directly through this slot.<br>
+                    <strong>• Material Slot:</strong> Displays the material applied to the selected ISM
+                    Component. You can change the material here as well. If your
+                    static mesh uses more than 1 material this slot will not appear.    
+                </p>
+
+                <div style="border: 2px solid white; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <p style="margin: 0;">
+                        <span style="color: #ff0000;"><strong>CAUTION</strong></span>: If the new material requires different Primitive Data,
+                        you should restore the ISM in order to set the new primitive data, visual issues or errors may occur. 
+                        <strong>Use this slot carefully and always verify your data settings before a material swap.</strong>
+                    </p>
+                </div>
+
+                <p>
+                    <strong>• Rendering Settings:</strong> Provides full control over the selected ISM
+                    Component's rendering properties, such as shadows and culling.<br>
+                    <strong>• Selection Mode Panel:</strong> Displays further information regarding
+                    the current selection state.<br>
+                    <strong>• Instance Custom Primitive Data List:</strong> Allows you to view and
+                    modify the unique data for each instance and check the total
+                    instance count for the selected component.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="text-align: center;">
+                    <img src="images/ISM_Component_Panel/ISM_Tool_Component_Panel.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+                <div style="text-align: center;">
+                    <img src="images/ISM_Component_Panel/ISM_Tool_Selection_Panel.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cpd" class="content-section">
+        <h2>Custom Primitive Data Management</h2>
+        
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    The <strong>ISM Tool</strong> allows you to edit a material's primitive data directly
+                    through the <strong>Instance Custom Primitive Data List</strong>.   
+                </p>
+
+                <p>
+                    <strong>How it Works:</strong><br> 
+                    When converting a <strong>Static Mesh Actor</strong> into an <strong>ISM</strong>, the <strong>ISM Converter Actor</strong>
+                    automatically scans the original Static Mesh Component for any existing <strong>Primitive Data</strong>. If detected, these values
+                    are automatically converted into <strong>Custom Primitive Data</strong> for the new ISM instances.   
+                </p>
+
+                <p>
+                    <strong>Requirements & Functionality:</strong><br>
+                    <strong>• Material Instance Dependency:</strong> For this conversion to display
+                    correctly, the applied material must be a <strong>Material Instance</strong>.<br>
+                    <strong>• Data Switching:</strong> The material setup requires a <strong>Switch Parameter</strong>
+                    to toggle between standard Primitive Data and Custom Primitive Data.<br>
+                    <strong>• Reference Example:</strong> You can examine the logic for this toggle in
+                    M_TestMat and its instance <strong>M_TestMat_Inst</strong>, located in:
+                    <strong>ISMTool/Editor/Materials</strong>.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="text-align: center;">
+                    <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Panel.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+
+        
+        <h2>Custom Primitive Data Example</h2>
+
+        <p>
+            This example demonstrates how to transition from standard primitive data to custom instance data using
+            the <strong>M_TestMat_Inst</strong> material.
+        </p>
+
+        <p>
+            <strong>1. Initial Setup</strong><br>
+            All spheres currently utilize <strong>M_TestMat_Inst</strong>. This material contains a <strong>Static Switch Parameter</strong> named
+            <strong>UseISM</strong>, which is set to <strong>false</strong> by default.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <p>
+            <strong>2. Conversion Process</strong><br>
+            • Select all target spheres in your level and initiate the conversion process via the <strong>ISM Converter Actor</strong>.<br>
+            • Upon conversion, the spheres may appear black; this occurs because the material is still referencing standard primitive data, 
+            which is not yet optimized for the new ISM structure.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example3.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <h2>Important Note about Materials & Primitive Data ⚠️</h2>
+
+        <div style="border: 2px solid white; padding: 15px; border-radius: 8px; margin: 10px 0;">
+            <p style="margin: 0;">
+                <span style="color: #ff0000;"><strong>CAUTION</strong></span>:
+                Be aware that converting or editing the material node tree to an already
+                converted ISM Component, can cause issues like completely removing the primitive
+                data from the static mesh actor (destructive data loss) resulting in you, the user
+                having to re-apply the custom primitive data on the Static Mesh Actor.
+            </p>
+        </div>
+
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p><strong>
+                    It's a good practice to first, test the ISM Custom Data to Per Instance data works only on 1 Static
+                    Mesh Actor and then batch select and add the rest in the tool!
+                    <br><br>
+                    This way you also avoid, the editor chugging all your RAM and resulting in unstable behavior.
+                </strong></p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="text-align: center;">
+                    <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example4.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+
+        <p>
+            • Although the objects appear black, all original primitive data has been safely captured and stored
+            within the <strong>ISM Converter Actor</strong>.<br>
+            <span style="font-weight: bold; text-decoration: underline;">NOTE:</span> You can verify this captured data by navigating 
+            to the ISM Properties panel and selecting <strong>ISM_Data</strong>.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example5.jpg" style="max-width: 50%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example6.jpg" style="max-width: 50%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    <strong>3. Activating Custom Data:</strong><br>  
+                    • To restore the color display, open the M_TestMat_Inst
+                    material instance.<br>
+                    • Locate the UseISM static switch parameter and check
+                    the box to enable it.<br>
+                    • Once enabled, the material will correctly read the stored
+                    data from the ISM Converter Actor, and the original
+                    colors of the spheres will be displayed accurately
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="text-align: center;">
+                    <img src="images/Custom_Primitive_Data/ISM_Tool_CPD_Example7.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>        
+    </div>
+
+    <div id="paint" class="content-section">
+        <h2>Paint and Erase</h2>
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    To use <strong>Paint & Erase</strong> mode, you must change the <strong>Painting mode</strong> (set to "None" by default, and resets to
+                    "None" whenever you switch between ISM instances in the UI list). The painting mode offers three
+                    options:
+                    <br><br>
+                    <strong>• Single</strong>: Draws a single instance in the level.<br>
+                    <strong>• Scatter</strong>: Draws a couple of instances based on the attributes you set.<br>
+                    <strong>• Erase</strong>: Erases instances under the erase area.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                <div style="text-align: center;">
+                    <img src="images/Paint/ISM_Tool_Paint_Options.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+        
+        <span style="color: #888888;">
+            <p>
+                Tool tip: To ensure the tool fits your specific project needs, you can customize
+                the paint indicator visual:<br>
+                • <strong>Location:</strong> The default paint indicator material is located at <strong>Editor/Materials/ISMToolBrushSphereMaterial</strong>.<br>
+                • <strong>Custom Material Support:</strong> You can apply your own material to the <strong>ISM Converter Actor</strong>.<br>
+                • <strong>Requirement:</strong> For a custom material to work correctly with the tool's color-coding, it must contain a
+                <strong>Vector Parameter</strong> named exactly <strong>Color</strong>.
+            </p>
+        </span>
+
+        <div style="text-align: center;">
+            <img src="images/Paint/ISM_Tool_Paint_Material1.jpg" style="max-width: 50%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <img src="images/Paint/ISM_Tool_Paint_Material2.jpg" style="max-width: 50%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <h2>Brush Properties</h2>
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    After selecting a painting mode, a brush settings panel appears below
+                    the ISM Component Detail Panel. <br><br>
+                    While some properties remain consistent across all modes, others vary depending
+                    on the selection. <br><br>
+
+                    <strong>The core properties are:</strong><br>
+                    • <strong>Z Offset:</strong> The amount of Z-axis translation applied during painting.<br>
+                    • <strong>Yaw:</strong> Random Yaw offset between a <strong>Min</strong> and <strong>Max</strong> value. If both values are <strong>equal</strong>,
+                    the rotation <strong>will not be random</strong>. <br><br>
+
+                    <strong>Random Custom Primitive Data Ranges:</strong><br>
+                    Located next to the Brush settings, this panel allows you to apply specific value ranges
+                    to your custom primitive data. To <strong>disable randomness</strong>, input the <strong>same value in both
+                    the Min and Max input boxes</strong>.
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: left;">
+                <div style="text-align: left;">
+                    <img src="images/Paint/ISM_Tool_Brush_Properties1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+                <div style="text-align: left;">
+                    <img src="images/Paint/ISM_Tool_Brush_Properties2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+
+        <h2>Single Paint Mode</h2>
+        <p>
+            The Single mode allows you to "draw" a single instance of the selected ISM Component at a time. When
+            this mode is selected, a static mesh indicator will appear in the viewport, using the same mesh as the
+            selected ISM and the M_PaintIndicator material.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Paint/ISM_Tool_Single_Paint1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 70px;">
+            <img src="images/Paint/ISM_Tool_Single_Paint2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 70px;">
+        </div>
+
+        <p>
+            <strong>Single Paint Properties:</strong><br>
+            • <strong>Paint Distance:</strong> The minimum distance between each instance to be drawn, this prevents unwanted
+            overlapping between the instances, you can always reduce the value to have instances closer to each
+            other.    
+
+            <br><br>
+            💡<strong>Tip:</strong> You can scale the instance before placing it by pressing the <strong>Increment/Decrement Brush Radius</strong >
+            keys. This ensures every single placement has the perfect scale for your scene. 
+        </p>
+
+        <h2>Scatter Paint Mode</h2>
+        <p>
+            The Scatter mode allows you to "draw" multiple instances of the selected ISM Component
+            simultaneously. When this mode is selected, a "draw" sphere appears in the viewport, utilizing the
+            M_PaintIndicator material.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Paint/ISM_Tool_Scatter_Paint1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 70px;">
+            <img src="images/Paint/ISM_Tool_Scatter_Paint2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 70px;">
+        </div>
+
+        <p>
+            <strong>Scatter Paint Properties:</strong><br>
+            • <strong>Paint Radius:</strong> The radius of the drawing circle.<br>
+            • <strong>Paint Distance:</strong> The minimum distance required between each instance being drawn.<br>
+            • <strong>Density:</strong> The random range for the number of instances to be drawn. If both minimum and
+            maximum values are equal, the number of instances will not be randomized.
+            <br><br>
+            💡<strong>Tip:</strong> Use the <strong>Increment/Decrement Brush Radius</strong > keysto dynamically resize your scatter area in the
+            viewport. You can rebind these keys in the <strong>ISM Paint Properties</strong> section of the Actor.
+        </p>
+
+        <h2>Erase Mode</h2>
+        <p>
+            The Erase mode allows you to delete single or multiple instances of the selected ISM Component. When
+            this mode is selected, a red "draw" circle appears in the viewport, utilizing the M_PaintIndicator material.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Paint/ISM_Tool_Erase1.jpg" style="max-width: 60%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 40px;">
+            <img src="images/Paint/ISM_Tool_Erase2.jpg" style="max-width: 60%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 40px;">
+        </div>
+
+        <p>
+            <strong>Erase Properties:</strong><br>
+            • <strong>Erase Radius:</strong> The radius of the drawing circle.
+
+            <br><br>
+            💡<strong>Tip:</strong> Quickly adjust your eraser size by using the <strong>Radius Hotkeys</strong>. This allows you to switch between
+                precision erasing and clearing large areas without leaving the viewport. 
+        </p>
+
+        <h2>Troubleshooting:</h2>
+        <p>
+            Each painting mode property can be adjusted from both the <strong>ISM Converter Actor</strong> and the <strong>ISM_Tool</strong>
+            Widget, with all changes applied immediately.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Paint/ISM_Tool_Troubleshooting1.jpg" style="max-width: 60%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 40px;">
+            <img src="images/Paint/ISM_Tool_Troubleshooting2.jpg" style="max-width: 60%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 40px;">
+        </div>
+        <br><br><br>
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    <strong>Resetting Values:</strong> If you wish to revert your settings to the default state,
+                    click the <strong>Reset to default</strong> button.<br><br>
+                    <strong>Applying Actions:</strong> By default, both Paint and Erase actions are
+                    performed by left-clicking within the level.<br><br>
+                    <strong>Customizing Input:</strong> You can modify the activation input by changing the <strong>Paint Key</strong> 
+                    setting located under the <strong>ISM Painter Settings</strong> within the <strong>ISM Converter Actor</strong>.<br><br>
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: left;">
+                <div style="text-align: left;">
+                    <img src="images/Paint/ISM_Tool_Troubleshooting3.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+                <div style="text-align: left;">
+                    <img src="images/Paint/ISM_Tool_Troubleshooting4.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="selection" class="content-section">
+        <h2>Selection Mode</h2>
+        <p>
+            Selection mode allows you to modify the transform of a specific instance without needing to restore it
+            back to the level as an individual StaticMeshActor.<br><br>
+
+            • <strong>Enabling Functionality:</strong> Check the <strong>Use Selection Mode</strong> checkbox to activate this feature.<br>
+            • <strong>Mode Conflict:</strong> This mode and the painting modes are mutually exclusive.<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└• If you enable <strong>Selection Mode</strong> while a paint mode is active, the paint mode will reset to "None".<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└• If the <strong>Use Selection Mode</strong> checkbox is checked and you attempt to draw, the checkbox will automatically be
+            unchecked.<br>
+            • <strong>Selecting an Instance:</strong> Move your cursor over the desired instance in the viewport and press L.<br>
+            • <strong>Customizing Input:</strong> You can modify the activation input by changing the
+            <strong>Selection Key</strong> setting, which is located under the <strong>ISM Painter Settings</strong>
+            within the <strong>ISM Converter Actor</strong>.<br>
+            • <strong>Transform Adjustments:</strong> Once an instance is selected, you can adjust its
+            transform using the standard Unreal Editor <strong>Gizmos</strong> or directly through
+            the ISM Tool interface.
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Selection/ISM_Tool_Selection1.jpg" style="max-width: 65%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 10px;">
+            <img src="images/Selection/ISM_Tool_Selection2.jpg" style="max-width: 30%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 10px;">
+        </div>
+    </div>
+
+    <div id="bake" class="content-section">
+        <h2>Bake Panel</h2>
+        <p>
+            If you want to remove the <strong>ISM Converter Actor</strong> from your level or create independent ISM groups for use
+            in other levels, you should use the <strong>Baking</strong> process. Baking transfers ownership of the instances from the
+            tool to a persistent Actor. <br><br>
+            By clicking the <strong>Bake</strong> button, the <strong>Bake Panel</strong> will appear, providing the following workflows:
+        </p>
+
+        <div style="text-align: center;">
+            <img src="images/Bake/ISM_Tool_Bake_Panel1.jpg" style="max-width: 35%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-right: 10px;">
+            <img src="images/Bake/ISM_Tool_Bake_Panel2.jpg" style="max-width: 45%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 10px;">
+        </div>
+
+        <h2>Mobile</h2>
+        <p>
+            Usually when packaging for mobile, <strong>Unreal does not help with shipping size</strong>, unlike Unity or other game
+            engines, many plugins and other tools "bloat" the final package size, which is a critical factor for your
+            application's success in the marketplace.<br><br>
+            By adding another plugin in the list, like this ISM Tool, it could add to the package size, negatively
+            affecting, the game's shipping size.
+        </p>
+        <br><br>
+        <div style="display: flex; align-items: flex-start; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <p>
+                    To counter that, when packaging for mobile, you can use
+                    the Bake panel, instead as a "multi tool for multiple ISM
+                    Actors in a level" to destructively bake all the ISM Actors,
+                    and after that, disabling the plugin to reduce the
+                    application size.<br><br>
+
+                    <strong>This should be the final step in the production process,
+                    when you are ready to distribute your game, in either
+                    AppStore or PlayStore.</strong>
+                </p>
+            </div>
+
+            <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; align-items: left;">
+                <div style="text-align: left;">
+                    <img src="images/Bake/ISM_Tool_Bake_Mobile.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                </div>
+            </div>
+        </div>
+        <br>
+        <h2>Bake</h2>
+        <p>
+            <strong>Option 1: Create New Baked Actor</strong><br><br>
+            Use this option to generate a brand-new container for your ISMs.<br>
+            • <strong>Workflow:</strong> Select the ISMs you wish to bake from the list.
+            • <strong>Actor Naming:</strong> Enter a custom name in the name field. If left empty, the Actor will be automatically
+            named BP_Baked_ISM_Actor.
+        </p>
+        <div style="text-align: left;">
+            <img src="images/Bake/ISM_Tool_Bake_Bake1.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+        <p> • <strong>Result:</strong> A new Actor will be spawned in your Outliner, containing all selected ISMs as components.</p>
+        <div style="text-align: right;">
+            <img src="images/Bake/ISM_Tool_Bake_Bake2.jpg" style="max-width: 100%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <h2>Add</h2>
+        <p>
+            <strong>Option 2: Add to Existing Baked Actor</strong><br><br>
+            Use this option if you already have a Baked Actor in your level and want to append more ISMs to it.<br>
+            • <strong>Workflow:</strong> Select an existing Baked Actor from the level. 2. Select the new ISMs you want to
+            transfer.
+            • <strong>By clicking <strong>Done</strong>, the selected ISMs are removed from the <strong>ISM Converter</strong> logic and
+            permanently attached to the chosen <strong>Baked Actor</strong>.
+        </p>
+        <div style="text-align: left; align-items: left;">
+            <img src="images/Bake/ISM_Tool_Bake_Add1.jpg" style="max-width: 40%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 50px;">
+            <img src="images/Bake/ISM_Tool_Bake_Add2.jpg" style="max-width: 40%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-left: 50px;">
+        </div>
+    </div>
+
+    <div id="log" class="content-section">
+        <h2>Output Log</h2>
+        <p>
+            After each operation performed with the <strong>ISM Tool</strong>, you can
+            check the results in the <strong>Output Log</strong> by filtering the category to
+            <strong>LogISMTool</strong>. This allows you to monitor the output of core
+            functions and identify any errors that might be causing the
+            tool to behave unexpectedly.
+        </p>
+
+        <div style="text-align: left; align-items: left;">
+            <img src="images/Output_Log/ISM_Tool_OutputLog.jpg" style="max-width: 40%; border-radius: 8px; border: 1px solid #333; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 60px 20px; color: #888; font-size: 0.9rem; border-top: 1px solid #222;">
+        <div style="margin-bottom: 20px;">
+            <p style="margin: 5px 0 0;">© 2026 DarkSight Studio. All Rights Reserved.</p>
+            <p style="margin: 0 0 10px; color: #ccc;">
+                <strong>Join the Discord for additional support:</strong> 
+                <a href="https://discord.gg/3VzhWzthgC" target="_blank" style="color: #00aaff; text-decoration: underline;">discord.gg/3VzhWzthgC</a>
+            </p>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.85rem;">
+            <p style="margin: 0 0 10px;">Thank you for using the ISM Tool optimization plugin!</p>
+            <p style="margin: 0; color: #666;">
+                Useful Links: 
+                <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine" target="_blank" style="color: #0080ff;">ISM Documentation</a> • 
+                <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/custom-primitive-data-in-unreal-engine" target="_blank" style="color: #0080ff;">Custom Primitive Data</a>
+            </p>
+        </div>
+    </footer>
+</div>
+
+<script>
+    function openSection(id) {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+
+        const activeSection = document.getElementById(id);
+        activeSection.classList.add('active');
+
+        activeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+</script>
+</body>
+</html>
